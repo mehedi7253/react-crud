@@ -1,0 +1,66 @@
+import { useEffect, useState } from "react";
+import api from "../api";
+import { Link } from "react-router-dom";
+
+
+export default function Home() {
+    const [products, setProducts] = useState([]);
+    const load = async () => {
+        const res = await api.get("/products");
+        setProducts(res.data);
+    }
+    useEffect(() => {
+        load();
+    }, []);
+
+
+    return (
+        <div>
+            <div className="container-fluid">
+                <div className="row">
+                    <div className="col-12">
+                        <div className="card">
+                            <div className="card-header">
+                                <h3 className="float-right">All Products
+                                    <div className="card-tools float-end">
+                                        <Link to="/create" className="btn btn-primary"> <i className="fa fa-plus"></i> Create Product</Link>
+                                    </div>
+                                </h3>
+                            </div>
+                            <div className="card-body">
+                                <div className="table-responsive">
+                                    <table className="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Price</th>
+                                                <th>Discount Price</th>
+                                                <th>Image</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {products.map((product) => (
+                                                <tr key={product.id}>
+                                                    <td>{product.name}</td>
+                                                    <td>{product.price}</td>
+                                                    <td>{product.discount_price}</td>
+                                                    <td><img src={product.image} alt={product.name} width="100"/></td>
+                                                    <td>{product.status ? "Active" : "Inactive"}</td>
+                                                    <td>
+                                                        <Link to={`/products/${product.id}`} className="btn btn-primary">View</Link>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

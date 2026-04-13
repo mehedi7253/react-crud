@@ -3,18 +3,17 @@ import Navbar from "./components/Navbar"
 
 import Home from "./pages/Home";
 import Create from "./pages/Create";
+import Edit from "./pages/Edit";
 
 export default function App() {
     return (
         <BrowserRouter>
             <Navbar />
-
-            <div style={{ padding: 20 }}>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/create" element={<Create />} />
-                </Routes>
-            </div>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/create" element={<Create />} />
+                <Route path="/edit/:id" element={<Edit />} />
+            </Routes>
         </BrowserRouter>
     );
 }

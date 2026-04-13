@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api";
 import { Link } from "react-router-dom";
-import { Button } from "bootstrap";
 import { toast } from "react-toastify";
 
 
@@ -23,7 +22,7 @@ export default function Home() {
                 const res = await api.delete(`/products/${id}`);
                 if (res.status === 200) {
                     load();
-                    
+
                     toast.success("Product deleted successfully!");
                 }
             } catch (error) {
@@ -34,8 +33,8 @@ export default function Home() {
 
     return (
         <div>
-            <div className="container-fluid">
-                <div className="row">
+            <div className="container">
+                <div className="row py-4">
                     <div className="col-12">
                         <div className="card">
                             <div className="card-header">
@@ -65,9 +64,15 @@ export default function Home() {
                                                     <td>{product.price}</td>
                                                     <td>{product.discount_price}</td>
                                                     <td><img src={product.image} alt={product.name} width="100"/></td>
-                                                    <td>{product.status ? "Active" : "Inactive"}</td>
                                                     <td>
-                                                        <Link to={`/products/${product.id}`} className="btn btn-primary">View</Link>
+                                                        {product.status === 'active' ? (
+                                                            <span className="badge bg-success">Active</span>
+                                                        ) : (
+                                                            <span className="badge bg-danger">Inactive</span>
+                                                        )}
+                                                    </td>
+                                                    <td>
+                                                        <Link to={`/edit/${product.id}`} className="btn btn-primary">Edit</Link>
                                                         <button className="btn btn-danger ms-2" onClick={() => deleteProduct(product.id)}>Delete</button>
                                                     </td>
                                                 </tr>

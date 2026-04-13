@@ -37,6 +37,7 @@ class ProductController extends Controller
             'image' => 'nullable|image',
             'status' => 'required|in:active,inactive',
             'description' => 'nullable|string',
+            'image' => 'nullable|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         $product = new Product();
@@ -47,13 +48,13 @@ class ProductController extends Controller
         $product->description = $request->description;
 
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
-            $product->image = $imagePath;
+            $location = '/uploads/image/';
+            $image = $request->file('image');
+            $product->image = saveImage($image, $location);
         }
 
         $product->save();
-
-        return response()->json($product, 201);
+        return response()->json($product, 200);
     }
 
     /**
@@ -87,6 +88,7 @@ class ProductController extends Controller
             'image' => 'nullable|image',
             'status' => 'required|in:active,inactive',
             'description' => 'nullable|string',
+            'image' => 'nullable|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         $product->name = $request->name;
@@ -94,10 +96,10 @@ class ProductController extends Controller
         $product->discount_price = $request->discount_price;
         $product->status = $request->status;
         $product->description = $request->description;
-
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
-            $product->image = $imagePath;
+            $location = '/uploads/image/';
+            $image = $request->file('image');
+            $product->image = saveImage($image, $location);
         }
 
         $product->save();
@@ -111,7 +113,8 @@ class ProductController extends Controller
     public function destroy(string $id)
     {
         $product = Product::findOrFail($id);
+        deleteImage($product->image);
         $product->delete();
-        return response()->json(null, 204);
+        return response()->json(['message' => 'Product deleted successfully'], 200);
     }
 }

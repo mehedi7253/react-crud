@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import api from "../api";
 import { Link } from "react-router-dom";
+import { Button } from "bootstrap";
+import { toast } from "react-toastify";
 
 
 export default function Home() {
@@ -13,6 +15,22 @@ export default function Home() {
         load();
     }, []);
 
+
+    const deleteProduct = async(id) => {
+        // console.log(id);
+        if (window.confirm("Are you sure you want to delete this product?")) {
+            try {
+                const res = await api.delete(`/products/${id}`);
+                if (res.status === 200) {
+                    load();
+                    
+                    toast.success("Product deleted successfully!");
+                }
+            } catch (error) {
+                toast.error("Error deleting product:", error);
+            }
+        }
+    };
 
     return (
         <div>
@@ -50,6 +68,7 @@ export default function Home() {
                                                     <td>{product.status ? "Active" : "Inactive"}</td>
                                                     <td>
                                                         <Link to={`/products/${product.id}`} className="btn btn-primary">View</Link>
+                                                        <button className="btn btn-danger ms-2" onClick={() => deleteProduct(product.id)}>Delete</button>
                                                     </td>
                                                 </tr>
                                             ))}

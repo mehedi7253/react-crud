@@ -15,6 +15,12 @@ export default function Navbar() {
                         <Link to="/create" className="nav-item nav-link">
                             Create
                         </Link>
+                        <Link to="/users" className="nav-item nav-link">
+                            All Users
+                        </Link>
+                        <Link to="/users/create" className="nav-item nav-link">
+                            Add New User
+                        </Link>
                     </ul>
                 </div>
             </div>

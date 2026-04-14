@@ -22,7 +22,6 @@ export default function Home() {
                 const res = await api.delete(`/products/${id}`);
                 if (res.status === 200) {
                     load();
-
                     toast.success("Product deleted successfully!");
                 }
             } catch (error) {
